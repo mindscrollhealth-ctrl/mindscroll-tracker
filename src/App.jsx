@@ -30,18 +30,17 @@ function getWeekEntries(entries) {
 
 // ── Tiny storage helpers using window.storage ──
 async function saveUser(user) {
-  try { await window.storage.set("ms_user", JSON.stringify(user)); } catch {}
+  localStorage.setItem("ms_user", JSON.stringify(user));
 }
 async function loadUser() {
-  try { const r = await window.storage.get("ms_user"); return r ? JSON.parse(r.value) : null; } catch { return null; }
+  try { const r = localStorage.getItem("ms_user"); return r ? JSON.parse(r) : null; } catch { return null; }
 }
 async function saveEntries(entries) {
-  try { await window.storage.set("ms_entries", JSON.stringify(entries)); } catch {}
+  localStorage.setItem("ms_entries", JSON.stringify(entries));
 }
 async function loadEntries() {
-  try { const r = await window.storage.get("ms_entries"); return r ? JSON.parse(r.value) : []; } catch { return []; }
+  try { const r = localStorage.getItem("ms_entries"); return r ? JSON.parse(r) : []; } catch { return []; }
 }
-
 // ── Components ──
 
 function Logo() {
